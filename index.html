@@ -26,32 +26,37 @@
     </button>
 </div>
 
+
+
 <section id="garage">
-    <h2>YOUR VIRTUAL GARAGE</h2>
-    <p>Choose your motorcycle and start customizing.</p>
+    <h2>BUILD YOUR MOTORCYCLE</h2>
+    <p>Select your motorcycle to enter the virtual garage.</p>
 
-    <div class="categories">
-        <div class="category">
-            <h3>HARLEY-DAVIDSON</h3>
-            <p>Explore your Harley build.</p>
-        </div>
+    <div class="category">
+        <select id="year">
+            <option value="">Select Year</option>
+        </select>
 
-        <div class="category">
-            <h3>INDIAN</h3>
-            <p>Create your Indian motorcycle.</p>
-        </div>
+        <select id="make" onchange="updateModels()">
+            <option value="">Select Make</option>
+            <option value="Harley-Davidson">Harley-Davidson</option>
+            <option value="Indian">Indian</option>
+            <option value="Honda">Honda</option>
+            <option value="Yamaha">Yamaha</option>
+            <option value="Kawasaki">Kawasaki</option>
+            <option value="Suzuki">Suzuki</option>
+        </select>
 
-        <div class="category">
-            <h3>HONDA</h3>
-            <p>Customize your Honda.</p>
-        </div>
+        <select id="model">
+            <option value="">Select Model</option>
+        </select>
 
-        <div class="category">
-            <h3>YAMAHA</h3>
-            <p>Build your Yamaha.</p>
-        </div>
+        <button onclick="startBuild()">START MY BUILD</button>
+
+        <div id="result"></div>
     </div>
 </section>
+
 
 <section id="parts">
     <h2>MAKE IT YOURS</h2>
@@ -73,5 +78,6 @@
     <p>© 2026 MotoVision. Build Your Dream Ride.</p>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
