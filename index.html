@@ -133,6 +133,8 @@ footer {
   color: #777;
   padding: 30px;
 }
+
+.container{max-width:1320px} header{padding:16px} #selection{max-width:650px;margin:35px auto} #garage .panel{margin:0} .garage-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:20px;align-items:start} .bike-preview{background:radial-gradient(ellipse at 50% 55%,#50545a,#1a1c20 65%,#101114);position:sticky;top:12px;padding:20px} .bike-preview svg{max-height:none;display:block;transition:transform .2s} .stage{overflow:hidden;border-radius:10px} .toolbar{display:flex;gap:8px;flex-wrap:wrap} .toolbar button{width:auto;flex:1;font-size:13px;background:#292b30;color:#f2d18a;border:1px solid #666;margin-top:8px} .part-card{border:1px solid #454545} .part-card select{font-size:14px;padding:10px} .bike-preview p{font-size:12px;color:#ccc} #bikeName{font-size:20px;font-weight:bold} .bike-preview:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#202226} .bike-preview:fullscreen .stage{max-width:1100px;width:100%;margin:auto} @media(max-width:850px){.garage-layout{grid-template-columns:1fr}.bike-preview{position:static}} 
 </style>
 </head>
 
@@ -172,11 +174,11 @@ footer {
   <h2>MY VIRTUAL GARAGE</h2>
   <p id="bikeName"></p>
 
-  <div class="bike-preview">
+  <div class="garage-layout"><div class="bike-preview" id="previewPanel">
     <h3>Motorcycle Preview</h3>
 
-    <svg viewBox="0 0 640 340" role="img" aria-label="Customizable cruiser illustration">
-      <defs>
+    <div class="stage"><svg id="bikeSvg" viewBox="0 0 640 340" role="img" aria-label="Customizable cruiser illustration">
+      <defs><radialGradient id="tire"><stop offset=".65" stop-color="#252525"/><stop offset=".85" stop-color="#101010"/><stop offset=".94" stop-color="#363636"/><stop offset="1" stop-color="#111"/></radialGradient><linearGradient id="leather" x2="0" y2="1"><stop stop-color="#505050"/><stop offset=".4" stop-color="#222"/><stop offset="1" stop-color="#111"/></linearGradient>
         <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#eee"/><stop offset=".45" stop-color="#777"/><stop offset=".7" stop-color="#ddd"/><stop offset="1" stop-color="#555"/></linearGradient>
         <linearGradient id="shade" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="white" stop-opacity=".28"/><stop offset="1" stop-color="black" stop-opacity=".35"/></linearGradient>
       </defs>
@@ -200,13 +202,14 @@ footer {
       </g>
       <ellipse cx="320" cy="239" rx="48" ry="27" fill="url(#metal)" stroke="#333" stroke-width="4"/>
       <circle cx="320" cy="237" r="19" fill="#555" stroke="#bbb" stroke-width="4"/>
-      <g id="exhaustGraphic"></g>
+      <path d="M236 239 L265 251 L265 268 L220 268" fill="url(#metal)" stroke="#333" stroke-width="3"/><rect x="350" y="252" width="58" height="9" rx="4" fill="#222" stroke="#888"/><ellipse cx="339" cy="217" rx="24" ry="18" fill="url(#metal)" stroke="#444" stroke-width="3"/><ellipse cx="339" cy="217" rx="16" ry="11" fill="#333" stroke="#aaa"/><path d="M302 132 Q340 119 372 132" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><g id="exhaustGraphic"></g>
       <g id="handleGraphic"></g>
       <path d="M420 137 Q447 124 459 139 L459 158 Q438 166 420 153Z" fill="url(#metal)" stroke="#777" stroke-width="2"/>
       <path d="M459 139 L459 158" stroke="#fff5cb" stroke-width="5"/>
-    </svg>
+    </svg></div>
+<div class="toolbar"><button onclick="zoomBike(-0.15)">− Zoom</button><button onclick="zoomBike(0.15)">+ Zoom</button><button onclick="resetZoom()">Reset view</button><button onclick="toggleFull()">Full screen</button><button id="compareButton" onclick="toggleCompare()" aria-pressed="false">Show stock</button></div><p id="viewStatus" aria-live="polite">Custom build • 100% zoom</p>
 
-    <p>Concept illustration • Not an exact model or verified fitment preview</p>
+    <p>Detailed concept rendering • Generic cruiser, not an exact Fat Boy or verified fitment preview</p>
     <p id="previewColor">Color: Black</p>
   </div>
 
@@ -268,13 +271,14 @@ footer {
     </div>
 
     <div class="total">
-      <h3>Your Build Summary</h3>
+      <h3>Your Build Summary • Estimated parts only</h3>
       <p id="summary"></p>
       <p class="price">Total: $<span id="total">0</span></p>
       <button onclick="saveBuild()">SAVE MY BUILD</button>
     </div>
   </div>
 
+  </div>
   <button onclick="backToSelection()">
     CHOOSE ANOTHER MOTORCYCLE
   </button>
@@ -381,7 +385,14 @@ function changeColor(color, name) {
   updateBuild();
 }
 
+let zoom = 1, comparing = false;
+function updateView(){document.getElementById('bikeSvg').style.transform=`scale(${zoom})`;document.getElementById('viewStatus').textContent=`${comparing?'Stock comparison':'Custom build'} • ${Math.round(zoom*100)}% zoom`;document.getElementById('compareButton').textContent=comparing?'Show my build':'Show stock';document.getElementById('compareButton').setAttribute('aria-pressed',String(comparing));}
+function zoomBike(delta){zoom=Math.max(1,Math.min(1.75,zoom+delta));updateView();}
+function resetZoom(){zoom=1;updateView();}
+function toggleCompare(){comparing=!comparing;updateVisuals();updateView();}
+async function toggleFull(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.getElementById('previewPanel').requestFullscreen();}catch(e){document.getElementById('viewStatus').textContent='Full screen is unavailable in this browser.';}}
 function updateBuild() {
+  comparing=false;updateView();
   updateVisuals();
   const categories = ["bars","exhaust","wheels","seat"];
 
@@ -409,7 +420,8 @@ function updateBuild() {
 
 
 function updateVisuals() {
-  const index = id => document.getElementById(id).selectedIndex;
+  const index = id => comparing ? 0 : document.getElementById(id).selectedIndex;
+  document.getElementById('bikeSvg').style.setProperty('--bike-color',comparing?'#111111':document.documentElement.style.getPropertyValue('--bike-color')||'#111111');
   const draw = (id, html) => document.getElementById(id).innerHTML = html;
   const bars = [
     'M409 135 L393 102 Q390 94 379 94 L351 94',
@@ -426,10 +438,10 @@ function updateVisuals() {
   ];
   draw('exhaustGraphic', pipes[index('exhaust')].map(d => `<path d="${d}" fill="none" stroke="#222" stroke-width="17" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${index('exhaust')===1?'#454545':'url(#metal)'}" stroke-width="12" stroke-linecap="round"/>`).join(''));
   const seats = ['M193 151 Q220 147 244 158 Q265 161 282 139 L292 153 Q267 180 232 173 L193 166Z','M229 153 Q259 167 282 139 L292 153 Q268 181 229 170Z','M157 143 Q185 126 222 145 Q251 154 278 132 L294 151 Q267 181 225 173 L157 163Z','M169 150 Q195 135 222 148 L244 158 Q266 159 282 139 L292 153 Q270 179 230 173 L169 166Z'];
-  draw('seatGraphic', `<path d="${seats[index('seat')]}" fill="#222" stroke="#777" stroke-width="3"/>`);
+  draw('seatGraphic', `<path d="${seats[index('seat')]}" fill="url(#leather)" stroke="#777" stroke-width="3"/>`);
   for (const id of ['rearWheel','frontWheel']) {
     const w = index('wheels');
-    let rim = `<circle r="72" fill="#151515" stroke="#393939" stroke-width="4"/><circle r="52" fill="${w===0?'url(#metal)':'#202020'}" stroke="#aaa" stroke-width="4"/>`;
+    let rim = `<circle r="72" fill="url(#tire)" stroke="#393939" stroke-width="4"/><circle r="52" fill="${w===0?'url(#metal)':'#202020'}" stroke="#aaa" stroke-width="4"/>`;
     if(w===0) { for(let i=0;i<6;i++) rim+=`<circle cx="0" cy="-36" r="7" fill="#333" transform="rotate(${i*60})"/>`; }
     else { const n = [0,24,8,5][w]; for(let i=0;i<n;i++) rim+=`<path d="M0 -9 L${w===3?12:0} -49" stroke="${w===2?'#aaa':'url(#metal)'}" stroke-width="${w===1?2:w===2?6:12}" transform="rotate(${i*360/n})"/>`; }
     draw(id,rim+'<circle r="13" fill="url(#metal)" stroke="#555" stroke-width="3"/><circle r="5" fill="#333"/>');
