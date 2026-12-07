@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -135,6 +134,7 @@ footer {
 }
 
 .container{max-width:1320px} header{padding:16px} #selection{max-width:650px;margin:35px auto} #garage .panel{margin:0} .garage-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:20px;align-items:start} .bike-preview{background:radial-gradient(ellipse at 50% 55%,#50545a,#1a1c20 65%,#101114);position:sticky;top:12px;padding:20px} .bike-preview svg{max-height:none;display:block;transition:transform .2s} .stage{overflow:hidden;border-radius:10px} .toolbar{display:flex;gap:8px;flex-wrap:wrap} .toolbar button{width:auto;flex:1;font-size:13px;background:#292b30;color:#f2d18a;border:1px solid #666;margin-top:8px} .part-card{border:1px solid #454545} .part-card select{font-size:14px;padding:10px} .bike-preview p{font-size:12px;color:#ccc} #bikeName{font-size:20px;font-weight:bold} .bike-preview:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#202226} .bike-preview:fullscreen .stage{max-width:1100px;width:100%;margin:auto} @media(max-width:850px){.garage-layout{grid-template-columns:1fr}.bike-preview{position:static}} 
+.stage img{width:100%;height:auto;display:block;transition:transform .2s}.stage [hidden]{display:none!important}
 </style>
 </head>
 
@@ -177,7 +177,7 @@ footer {
   <div class="garage-layout"><div class="bike-preview" id="previewPanel">
     <h3>Motorcycle Preview</h3>
 
-    <div class="stage"><svg id="bikeSvg" viewBox="0 0 640 340" role="img" aria-label="Customizable cruiser illustration">
+    <div class="stage"><img id="bikePhoto" hidden alt="Fat Boy handlebar concept preview"><svg id="bikeSvg" viewBox="0 0 640 340" role="img" aria-label="Customizable cruiser illustration">
       <defs><radialGradient id="tire"><stop offset=".65" stop-color="#252525"/><stop offset=".85" stop-color="#101010"/><stop offset=".94" stop-color="#363636"/><stop offset="1" stop-color="#111"/></radialGradient><linearGradient id="leather" x2="0" y2="1"><stop stop-color="#505050"/><stop offset=".4" stop-color="#222"/><stop offset="1" stop-color="#111"/></linearGradient>
         <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#eee"/><stop offset=".45" stop-color="#777"/><stop offset=".7" stop-color="#ddd"/><stop offset="1" stop-color="#555"/></linearGradient>
         <linearGradient id="shade" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="white" stop-opacity=".28"/><stop offset="1" stop-color="black" stop-opacity=".35"/></linearGradient>
@@ -209,7 +209,7 @@ footer {
     </svg></div>
 <div class="toolbar"><button onclick="zoomBike(-0.15)">− Zoom</button><button onclick="zoomBike(0.15)">+ Zoom</button><button onclick="resetZoom()">Reset view</button><button onclick="toggleFull()">Full screen</button><button id="compareButton" onclick="toggleCompare()" aria-pressed="false">Show stock</button></div><p id="viewStatus" aria-live="polite">Custom build • 100% zoom</p>
 
-    <p>Detailed concept rendering • Generic cruiser, not an exact Fat Boy or verified fitment preview</p>
+    <p id="previewNote">Generic cruiser illustration • Not a verified fitment preview</p>
     <p id="previewColor">Color: Black</p>
   </div>
 
@@ -224,6 +224,7 @@ footer {
           <option value="0">Stock - $0</option>
           <option value="350">16-inch Ape Hangers - $350</option>
           <option value="425">18-inch Ape Hangers - $425</option>
+          <option value="300">12-inch Mini Apes - $300</option>
           <option value="275">Drag Bars - $275</option>
         </select>
       </div>
@@ -367,7 +368,10 @@ function startBuild() {
   document.getElementById("selection").style.display = "none";
   document.getElementById("garage").style.display = "block";
 
-  updateBuild();
+  ["bars","exhaust","wheels","seat"].forEach(id => document.getElementById(id).selectedIndex = 0);
+  zoom = 1;
+  changeColor("#111111", "Black");
+  document.getElementById("saveMessage").textContent = "";
 
   window.scrollTo(0,0);
 }
@@ -386,7 +390,7 @@ function changeColor(color, name) {
 }
 
 let zoom = 1, comparing = false;
-function updateView(){document.getElementById('bikeSvg').style.transform=`scale(${zoom})`;document.getElementById('viewStatus').textContent=`${comparing?'Stock comparison':'Custom build'} • ${Math.round(zoom*100)}% zoom`;document.getElementById('compareButton').textContent=comparing?'Show my build':'Show stock';document.getElementById('compareButton').setAttribute('aria-pressed',String(comparing));}
+function updateView(){document.getElementById('bikeSvg').style.transform=`scale(${zoom})`;document.getElementById('bikePhoto').style.transform=`scale(${zoom})`;document.getElementById('viewStatus').textContent=`${comparing?'Stock comparison':'Custom build'} • ${Math.round(zoom*100)}% zoom`;document.getElementById('compareButton').textContent=comparing?'Show my build':'Show stock';document.getElementById('compareButton').setAttribute('aria-pressed',String(comparing));}
 function zoomBike(delta){zoom=Math.max(1,Math.min(1.75,zoom+delta));updateView();}
 function resetZoom(){zoom=1;updateView();}
 function toggleCompare(){comparing=!comparing;updateVisuals();updateView();}
@@ -419,17 +423,37 @@ function updateBuild() {
 }
 
 
+const photoFiles = {0:'fatboy-stock.png',350:'fatboy-16ape.png',300:'fatboy-12ape.png',275:'fatboy-drag.png'};
+const photo = document.getElementById('bikePhoto');
+const svg = document.getElementById('bikeSvg');
+const note = document.getElementById('previewNote');
+photo.addEventListener('error', () => {
+  photo.hidden = true; svg.hidden = false;
+  note.textContent = 'Photo unavailable • Showing generic illustration instead.';
+});
 function updateVisuals() {
   const index = id => comparing ? 0 : document.getElementById(id).selectedIndex;
+  const isFatBoy = yearSelect.value === '2013' && makeSelect.value === 'Harley-Davidson' && document.getElementById('model').value === 'Fat Boy';
+  const file = photoFiles[comparing ? '0' : document.getElementById('bars').value];
+  const usePhoto = isFatBoy && file && (comparing || (selectedColor === 'Black' && ['exhaust','wheels','seat'].every(id => index(id) === 0)));
+  photo.hidden = !usePhoto;
+  svg.hidden = !!usePhoto;
+  if (usePhoto) {
+    if (photo.getAttribute('src') !== file || (photo.complete && !photo.naturalWidth)) photo.src = file;
+    note.textContent = 'Fat Boy handlebar concept image • Not verified for fitment.';
+  } else {
+    note.textContent = 'Generic cruiser illustration • Photo not available for this combination; not verified for fitment.';
+  }
   document.getElementById('bikeSvg').style.setProperty('--bike-color',comparing?'#111111':document.documentElement.style.getPropertyValue('--bike-color')||'#111111');
   const draw = (id, html) => document.getElementById(id).innerHTML = html;
   const bars = [
     'M409 135 L393 102 Q390 94 379 94 L351 94',
     'M409 135 L397 65 Q395 53 383 53 L351 53',
     'M409 135 L397 39 Q395 25 383 25 L348 25',
+    'M409 135 L397 83 Q395 71 383 71 L351 71',
     'M409 135 L400 119 L350 119'
   ];
-  draw('handleGraphic', `<path d="${bars[index('bars')]}" fill="none" stroke="url(#metal)" stroke-width="8" stroke-linecap="round"/><path d="M351 ${[94,53,25,119][index('bars')]} h18" stroke="#222" stroke-width="11" stroke-linecap="round"/>`);
+  draw('handleGraphic', `<path d="${bars[index('bars')]}" fill="none" stroke="url(#metal)" stroke-width="8" stroke-linecap="round"/><path d="M351 ${[94,53,25,71,119][index('bars')]} h18" stroke="#222" stroke-width="11" stroke-linecap="round"/>`);
   const pipes = [
     ['M350 200 Q383 248 330 260 L105 260','M293 210 Q315 275 280 280 L95 280'],
     ['M350 200 Q385 246 335 255 L220 255','M293 210 Q320 270 280 275 L205 275'],
