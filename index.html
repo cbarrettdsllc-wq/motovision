@@ -89,7 +89,7 @@ button:hover { background: #f0c44d; }
 
 .bike-preview svg {
   width: 100%;
-  max-height: 250px;
+  max-height: 400px;
 }
 
 .bike-color {
@@ -175,58 +175,38 @@ footer {
   <div class="bike-preview">
     <h3>Motorcycle Preview</h3>
 
-    <svg viewBox="0 0 600 260"
-         role="img"
-         aria-label="Illustrative motorcycle preview">
-
-      <!-- Wheels -->
-      <circle class="wheel" cx="145" cy="185" r="66"/>
-      <circle class="wheel" cx="455" cy="185" r="66"/>
-
-      <circle cx="145" cy="185" r="12" fill="#d6a629"/>
-      <circle cx="455" cy="185" r="12" fill="#d6a629"/>
-
-      <!-- Frame -->
-      <path d="M145 185 L245 105 L355 185 L455 185"
-        stroke="#aaa" stroke-width="12"
-        fill="none"/>
-
-      <!-- Tank -->
-      <path class="bike-color"
-        d="M235 88 Q270 65 330 85 L355 125
-           Q320 150 255 125 Z"
-        stroke="#d6a629" stroke-width="3"/>
-
-      <!-- Seat -->
-      <path d="M320 82 Q375 55 405 90 L385 103 L325 105 Z"
-        fill="#171717" stroke="#aaa" stroke-width="3"/>
-
-      <!-- Engine -->
-      <rect x="250" y="130" width="90" height="58"
-        rx="10" fill="#777" stroke="#222" stroke-width="4"/>
-
-      <!-- Exhaust -->
-      <path id="exhaustGraphic"
-        d="M300 175 Q360 215 425 205"
-        fill="none" stroke="#bbb" stroke-width="12"
-        stroke-linecap="round"/>
-
-      <!-- Fork -->
-      <path d="M390 90 L455 185"
-        stroke="#aaa" stroke-width="12"/>
-
-      <!-- Handlebar -->
-      <path id="handleGraphic"
-        d="M390 90 L370 50 L425 45"
-        stroke="#d6a629" stroke-width="7"
-        fill="none" stroke-linecap="round"/>
-
-      <!-- Front light -->
-      <circle cx="400" cy="112" r="13" fill="#eee"/>
-
+    <svg viewBox="0 0 640 340" role="img" aria-label="Customizable cruiser illustration">
+      <defs>
+        <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#eee"/><stop offset=".45" stop-color="#777"/><stop offset=".7" stop-color="#ddd"/><stop offset="1" stop-color="#555"/></linearGradient>
+        <linearGradient id="shade" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="white" stop-opacity=".28"/><stop offset="1" stop-color="black" stop-opacity=".35"/></linearGradient>
+      </defs>
+      <ellipse cx="320" cy="314" rx="270" ry="9" fill="#000" opacity=".55"/>
+      <g id="rearWheel" transform="translate(145 240)"></g>
+      <g id="frontWheel" transform="translate(495 240)"></g>
+      <path d="M145 240 L240 166 L370 240 L410 150 L285 146 L240 166" fill="none" stroke="#777" stroke-width="13" stroke-linejoin="round"/>
+      <path class="bike-color" d="M65 220 Q65 151 145 151 Q208 151 225 198 L207 208 Q145 159 80 224Z" stroke="#777" stroke-width="2"/>
+      <path class="bike-color" d="M423 215 Q440 164 495 164 Q551 164 570 215 L556 220 Q495 181 437 220Z" stroke="#777" stroke-width="2"/>
+      <path d="M404 133 L495 240 M417 130 L508 238" stroke="url(#metal)" stroke-width="12" stroke-linecap="round"/>
+      <g id="seatGraphic"></g>
+      <path class="bike-color" d="M279 139 Q320 105 377 125 Q402 134 397 155 Q385 178 322 172 L280 158Z" stroke="#888" stroke-width="2"/>
+      <path d="M279 139 Q320 105 377 125 Q402 134 397 155 Q385 178 322 172 L280 158Z" fill="url(#shade)"/>
+      <g stroke="#999" stroke-width="2" fill="#383838">
+        <rect x="280" y="177" width="39" height="64" rx="5" transform="rotate(-25 300 225)"/>
+        <rect x="326" y="177" width="39" height="64" rx="5" transform="rotate(25 345 225)"/>
+      </g>
+      <g stroke="#bbb" stroke-width="3">
+        <path d="M273 186 l36 -15 M277 195 l36 -15 M281 204 l36 -15 M285 213 l36 -15 M289 222 l36 -15"/>
+        <path d="M337 171 l36 15 M333 180 l36 15 M329 189 l36 15 M325 198 l36 15 M321 207 l36 15"/>
+      </g>
+      <ellipse cx="320" cy="239" rx="48" ry="27" fill="url(#metal)" stroke="#333" stroke-width="4"/>
+      <circle cx="320" cy="237" r="19" fill="#555" stroke="#bbb" stroke-width="4"/>
+      <g id="exhaustGraphic"></g>
+      <g id="handleGraphic"></g>
+      <path d="M420 137 Q447 124 459 139 L459 158 Q438 166 420 153Z" fill="url(#metal)" stroke="#777" stroke-width="2"/>
+      <path d="M459 139 L459 158" stroke="#fff5cb" stroke-width="5"/>
     </svg>
 
-    <p>Illustrative motorcycle preview</p>
+    <p>Concept illustration • Not an exact model or verified fitment preview</p>
     <p id="previewColor">Color: Black</p>
   </div>
 
@@ -402,6 +382,7 @@ function changeColor(color, name) {
 }
 
 function updateBuild() {
+  updateVisuals();
   const categories = ["bars","exhaust","wheels","seat"];
 
   let total = 0;
@@ -424,6 +405,35 @@ function updateBuild() {
   document.getElementById("summary").innerHTML = summary;
   document.getElementById("total").textContent =
     total.toLocaleString("en-US");
+}
+
+
+function updateVisuals() {
+  const index = id => document.getElementById(id).selectedIndex;
+  const draw = (id, html) => document.getElementById(id).innerHTML = html;
+  const bars = [
+    'M409 135 L393 102 Q390 94 379 94 L351 94',
+    'M409 135 L397 65 Q395 53 383 53 L351 53',
+    'M409 135 L397 39 Q395 25 383 25 L348 25',
+    'M409 135 L400 119 L350 119'
+  ];
+  draw('handleGraphic', `<path d="${bars[index('bars')]}" fill="none" stroke="url(#metal)" stroke-width="8" stroke-linecap="round"/><path d="M351 ${[94,53,25,119][index('bars')]} h18" stroke="#222" stroke-width="11" stroke-linecap="round"/>`);
+  const pipes = [
+    ['M350 200 Q383 248 330 260 L105 260','M293 210 Q315 275 280 280 L95 280'],
+    ['M350 200 Q385 246 335 255 L220 255','M293 210 Q320 270 280 275 L205 275'],
+    ['M350 200 Q380 235 320 250 L165 270','M293 210 Q305 245 320 250'],
+    ['M350 200 Q380 240 325 249 L75 249','M293 210 Q310 270 270 273 L75 273']
+  ];
+  draw('exhaustGraphic', pipes[index('exhaust')].map(d => `<path d="${d}" fill="none" stroke="#222" stroke-width="17" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${index('exhaust')===1?'#454545':'url(#metal)'}" stroke-width="12" stroke-linecap="round"/>`).join(''));
+  const seats = ['M193 151 Q220 147 244 158 Q265 161 282 139 L292 153 Q267 180 232 173 L193 166Z','M229 153 Q259 167 282 139 L292 153 Q268 181 229 170Z','M157 143 Q185 126 222 145 Q251 154 278 132 L294 151 Q267 181 225 173 L157 163Z','M169 150 Q195 135 222 148 L244 158 Q266 159 282 139 L292 153 Q270 179 230 173 L169 166Z'];
+  draw('seatGraphic', `<path d="${seats[index('seat')]}" fill="#222" stroke="#777" stroke-width="3"/>`);
+  for (const id of ['rearWheel','frontWheel']) {
+    const w = index('wheels');
+    let rim = `<circle r="72" fill="#151515" stroke="#393939" stroke-width="4"/><circle r="52" fill="${w===0?'url(#metal)':'#202020'}" stroke="#aaa" stroke-width="4"/>`;
+    if(w===0) { for(let i=0;i<6;i++) rim+=`<circle cx="0" cy="-36" r="7" fill="#333" transform="rotate(${i*60})"/>`; }
+    else { const n = [0,24,8,5][w]; for(let i=0;i<n;i++) rim+=`<path d="M0 -9 L${w===3?12:0} -49" stroke="${w===2?'#aaa':'url(#metal)'}" stroke-width="${w===1?2:w===2?6:12}" transform="rotate(${i*360/n})"/>`; }
+    draw(id,rim+'<circle r="13" fill="url(#metal)" stroke="#555" stroke-width="3"/><circle r="5" fill="#333"/>');
+  }
 }
 
 function saveBuild() {
