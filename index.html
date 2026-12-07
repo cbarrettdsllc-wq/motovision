@@ -428,7 +428,7 @@ const photo = document.getElementById('bikePhoto');
 const svg = document.getElementById('bikeSvg');
 const note = document.getElementById('previewNote');
 photo.addEventListener('error', () => {
-  photo.hidden = true; svg.hidden = false;
+  photo.hidden = true; svg.removeAttribute('hidden');
   note.textContent = 'Photo unavailable • Showing generic illustration instead.';
 });
 function updateVisuals() {
@@ -437,7 +437,7 @@ function updateVisuals() {
   const file = photoFiles[comparing ? '0' : document.getElementById('bars').value];
   const usePhoto = isFatBoy && file && (comparing || (selectedColor === 'Black' && ['exhaust','wheels','seat'].every(id => index(id) === 0)));
   photo.hidden = !usePhoto;
-  svg.hidden = !!usePhoto;
+  svg.toggleAttribute('hidden', !!usePhoto);
   if (usePhoto) {
     if (photo.getAttribute('src') !== file || (photo.complete && !photo.naturalWidth)) photo.src = file;
     note.textContent = 'Fat Boy handlebar concept image • Not verified for fitment.';
