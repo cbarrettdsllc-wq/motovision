@@ -2,82 +2,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MotoVision | Build Your Dream Bike</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotoVision | Build Your Dream Bike</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 24px;
+  text-align: center;
+  background: #080808;
+  border-bottom: 2px solid #d6a629;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #d6a629;
+  letter-spacing: 3px;
+}
+
+header p { color: #aaa; }
+
+.container {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 25px;
+}
+
+h2 { color: #d6a629; }
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+}
+
+select, button {
+  width: 100%;
+  padding: 15px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+select {
+  background: #252525;
+  color: white;
+  border: 1px solid #555;
+}
+
+button {
+  margin-top: 25px;
+  background: #d6a629;
+  color: black;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #f0c44d; }
+
+#result {
+  margin-top: 25px;
+  padding: 20px;
+  border: 1px solid #d6a629;
+  border-radius: 8px;
+  display: none;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 30px;
+}
+</style>
 </head>
+
 <body>
 
 <header>
-    <div class="logo">MOTOVISION</div>
-    <nav>
-        <a href="#garage">My Garage</a>
-        <a href="#parts">Parts</a>
-        <a href="#about">About</a>
-    </nav>
+  <div class="logo">MOTOVISION</div>
+  <p>BUILD YOUR DREAM. BEFORE YOU BUY.</p>
 </header>
 
-<div class="hero">
-    <h1>BUILD YOUR <span>DREAM BIKE</span></h1>
-    <p>Customize your motorcycle. See every detail. Buy with confidence.</p>
-    <button onclick="document.getElementById('garage').scrollIntoView({behavior:'smooth'})">
-        START BUILDING
-    </button>
-</div>
+<main class="container">
+  <h2>Choose Your Motorcycle</h2>
+  <p>Select your motorcycle to start customizing.</p>
 
+  <label for="year">Motorcycle Year</label>
+  <select id="year">
+    <option value="">Select Year</option>
+  </select>
 
+  <label for="make">Motorcycle Make</label>
+  <select id="make" onchange="updateModels()">
+    <option value="">Select Make</option>
+  </select>
 
-<section id="garage">
-    <h2>BUILD YOUR MOTORCYCLE</h2>
-    <p>Select your motorcycle to enter the virtual garage.</p>
+  <label for="model">Motorcycle Model</label>
+  <select id="model">
+    <option value="">Select Model</option>
+  </select>
 
-    <div class="category">
-        <select id="year">
-            <option value="">Select Year</option>
-        </select>
+  <button onclick="startBuild()">START MY BUILD</button>
 
-        <select id="make" onchange="updateModels()">
-            <option value="">Select Make</option>
-            <option value="Harley-Davidson">Harley-Davidson</option>
-            <option value="Indian">Indian</option>
-            <option value="Honda">Honda</option>
-            <option value="Yamaha">Yamaha</option>
-            <option value="Kawasaki">Kawasaki</option>
-            <option value="Suzuki">Suzuki</option>
-        </select>
-
-        <select id="model">
-            <option value="">Select Model</option>
-        </select>
-
-        <button onclick="startBuild()">START MY BUILD</button>
-
-        <div id="result"></div>
-    </div>
-</section>
-
-
-<section id="parts">
-    <h2>MAKE IT YOURS</h2>
-
-    <div class="categories">
-        <div class="category"><h3>HANDLEBARS</h3><p>Find your perfect riding style.</p></div>
-        <div class="category"><h3>EXHAUST</h3><p>Choose your sound and style.</p></div>
-        <div class="category"><h3>WHEELS</h3><p>Give your bike a new look.</p></div>
-        <div class="category"><h3>SEATS</h3><p>Upgrade comfort and appearance.</p></div>
-    </div>
-</section>
-
-<section id="about">
-    <h2>YOUR BIKE. YOUR STYLE.</h2>
-    <p>Preview your dream motorcycle before you buy the parts.</p>
-</section>
+  <div id="result"></div>
+</main>
 
 <footer>
-    <p>© 2026 MotoVision. Build Your Dream Ride.</p>
+  © 2026 MotoVision. All rights reserved.
 </footer>
 
-<script src="script.js"></script>
+<script>
+const motorcycles = {
+  "Harley-Davidson": {
+    "Softail": ["Fat Boy", "Heritage Classic", "Low Rider S"],
+    "Touring": ["Street Glide", "Road Glide", "Road King"]
+  },
+  "Indian": {
+    "Cruiser": ["Chief", "Scout", "Super Chief"]
+  },
+  "Honda": {
+    "Cruiser": ["Rebel 500", "Rebel 1100", "Shadow Phantom"]
+  },
+  "Yamaha": {
+    "Cruiser": ["Bolt", "V Star 250"]
+  },
+  "Kawasaki": {
+    "Cruiser": ["Vulcan S", "Vulcan 900"]
+  },
+  "Suzuki": {
+    "Cruiser": ["Boulevard C50", "Boulevard M109R"]
+  }
+};
+
+const yearSelect = document.getElementById("year");
+const makeSelect = document.getElementById("make");
+
+for (let year = 2026; year >= 2000; year--) {
+  yearSelect.add(new Option(year, year));
+}
+
+Object.keys(motorcycles).forEach(make => {
+  makeSelect.add(new Option(make, make));
+});
+
+function updateModels() {
+  const make = makeSelect.value;
+  const modelSelect = document.getElementById("model");
+
+  modelSelect.innerHTML =
+    '<option value="">Select Model</option>';
+
+  if (!make) return;
+
+  Object.entries(motorcycles[make]).forEach(
+    ([category, models]) => {
+      const group = document.createElement("optgroup");
+      group.label = category;
+
+      models.forEach(model => {
+        group.appendChild(new Option(model, model));
+      });
+
+      modelSelect.appendChild(group);
+    }
+  );
+}
+
+function startBuild() {
+  const year = yearSelect.value;
+  const make = makeSelect.value;
+  const model = document.getElementById("model").value;
+
+  const result = document.getElementById("result");
+
+  if (!year || !make || !model) {
+    alert("Please select a year, make, and model.");
+    return;
+  }
+
+  result.style.display = "block";
+
+  result.innerHTML = `
+    <h2>Your Motorcycle</h2>
+    <h3>${year} ${make} ${model}</h3>
+    <p>Your MotoVision build is ready to begin!</p>
+    <p>Next: Choose your handlebars, exhaust, wheels and accessories.</p>
+    <button onclick="alert('Parts catalog coming next!')">
+      CUSTOMIZE MY BIKE
+    </button>
+  `;
+}
+</script>
+
 </body>
 </html>
