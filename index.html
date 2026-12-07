@@ -2,302 +2,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MotoVision | Build It. See It. Ride It.</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #101010;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-header {
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #333;
-}
-.logo {
-  font-size: 28px;
-  font-weight: 900;
-  font-style: italic;
-}
-.logo span, .orange { color: #ff6a00; }
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 13px;
-}
-.hero {
-  padding: 75px 7%;
-  text-align: center;
-  background: radial-gradient(ellipse at center, #333, #101010 70%);
-}
-.hero h1 {
-  font-size: clamp(38px, 7vw, 72px);
-  margin: 10px 0;
-  font-style: italic;
-}
-.hero p { color: #bbb; font-size: 18px; }
-button {
-  background: #ff6a00;
-  color: white;
-  border: 0;
-  padding: 14px 24px;
-  border-radius: 5px;
-  font-weight: bold;
-  cursor: pointer;
-}
-button:hover { background: #e65e00; }
-section { padding: 45px 7%; }
-h2 { font-size: 28px; }
-.panel {
-  background: #1d1d1d;
-  border: 1px solid #393939;
-  border-radius: 12px;
-  padding: 24px;
-  margin-top: 20px;
-}
-select {
-  background: #111;
-  color: white;
-  border: 1px solid #555;
-  padding: 13px;
-  border-radius: 5px;
-  width: 100%;
-  margin: 8px 0 18px;
-}
-label { color: #bbb; font-size: 13px; }
-.bike {
-  min-height: 230px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  background: radial-gradient(ellipse, #333, #171717);
-  border-radius: 10px;
-  margin: 20px 0;
-  text-align: center;
-}
-.bike-icon { font-size: 100px; }
-.categories, .products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-  gap: 15px;
-}
-.category, .product {
-  background: #222;
-  border: 1px solid #444;
-  border-radius: 9px;
-  padding: 20px;
-  text-align: center;
-}
-.category { cursor: pointer; }
-.category:hover, .category.active {
-  border-color: #ff6a00;
-  color: #ff6a00;
-}
-.category strong { display: block; margin-top: 10px; }
-.product button { margin-top: 12px; }
-footer {
-  text-align: center;
-  padding: 35px;
-  color: #888;
-  border-top: 1px solid #333;
-}
-@media(max-width:600px) {
-  nav a { margin-left: 8px; font-size: 11px; }
-  header { padding: 18px 4%; }
-  section { padding: 30px 5%; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoVision | Build Your Dream Bike</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="logo">MOTO<span>VISION</span></div>
-  <nav>
-    <a href="#garage">Garage</a>
-    <a href="#parts">Parts</a>
-    <a href="#about">About</a>
-  </nav>
+    <div class="logo">MOTOVISION</div>
+    <nav>
+        <a href="#garage">My Garage</a>
+        <a href="#parts">Parts</a>
+        <a href="#about">About</a>
+    </nav>
 </header>
 
 <div class="hero">
-  <p class="orange">YOUR BIKE. YOUR VISION.</p>
-  <h1>BUILD IT. <span class="orange">SEE IT.</span><br>RIDE IT.</h1>
-  <p>Customize your dream motorcycle before you buy a single part.</p>
-  <button onclick="document.getElementById('garage').scrollIntoView({behavior:'smooth'})">
-    START BUILDING
-  </button>
+    <h1>BUILD YOUR <span>DREAM BIKE</span></h1>
+    <p>Customize your motorcycle. See every detail. Buy with confidence.</p>
+    <button onclick="document.getElementById('garage').scrollIntoView({behavior:'smooth'})">
+        START BUILDING
+    </button>
 </div>
 
 <section id="garage">
-  <h2>YOUR VIRTUAL GARAGE</h2>
-  <p style="color:#aaa">Choose your motorcycle to get started.</p>
+    <h2>YOUR VIRTUAL GARAGE</h2>
+    <p>Choose your motorcycle and start customizing.</p>
 
-  <div class="panel">
-    <label>YEAR</label>
-    <select id="year">
-      <option>2024</option>
-      <option>2023</option>
-      <option>2022</option>
-      <option>2021</option>
-      <option>2020</option>
-      <option>2019</option>
-      <option>2018</option>
-      <option>2017</option>
-      <option>2016</option>
-      <option>2015</option>
-      <option>2014</option>
-      <option>2013</option>
-    </select>
+    <div class="categories">
+        <div class="category">
+            <h3>HARLEY-DAVIDSON</h3>
+            <p>Explore your Harley build.</p>
+        </div>
 
-    <label>MAKE</label>
-    <select id="make" onchange="updateModels()">
-      <option>Harley-Davidson</option>
-      <option>Indian</option>
-      <option>Honda</option>
-      <option>Yamaha</option>
-      <option>Kawasaki</option>
-      <option>Suzuki</option>
-      <option>Ducati</option>
-      <option>BMW</option>
-    </select>
+        <div class="category">
+            <h3>INDIAN</h3>
+            <p>Create your Indian motorcycle.</p>
+        </div>
 
-    <label>MODEL</label>
-    <select id="model">
-      <option>Street Glide</option>
-      <option>Road Glide</option>
-      <option>Fat Boy</option>
-      <option>Sportster</option>
-      <option>Road King</option>
-    </select>
+        <div class="category">
+            <h3>HONDA</h3>
+            <p>Customize your Honda.</p>
+        </div>
 
-    <button onclick="startBuild()">SELECT MY BIKE</button>
-
-    <div class="bike">
-      <div class="bike-icon">🏍️</div>
-      <h3 id="bikeName">Your Dream Bike Starts Here</h3>
-      <p style="color:#aaa">Your customization garage</p>
+        <div class="category">
+            <h3>YAMAHA</h3>
+            <p>Build your Yamaha.</p>
+        </div>
     </div>
-  </div>
 </section>
 
 <section id="parts">
-  <h2>CUSTOMIZE YOUR RIDE</h2>
-  <p style="color:#aaa">Choose the parts you want to upgrade.</p>
+    <h2>MAKE IT YOURS</h2>
 
-  <div class="categories">
-    <div class="category active" onclick="chooseCategory(this,'Handlebars')">🏍️<strong>Handlebars</strong></div>
-    <div class="category" onclick="chooseCategory(this,'Exhaust')">⚙️<strong>Exhaust</strong></div>
-    <div class="category" onclick="chooseCategory(this,'Wheels')">⭕<strong>Wheels</strong></div>
-    <div class="category" onclick="chooseCategory(this,'Seats')">🪑<strong>Seats</strong></div>
-    <div class="category" onclick="chooseCategory(this,'Lighting')">💡<strong>Lighting</strong></div>
-    <div class="category" onclick="chooseCategory(this,'Mirrors')">🔧<strong>Mirrors</strong></div>
-  </div>
-
-  <div class="panel">
-    <h3 id="categoryTitle">Handlebars</h3>
-    <div class="products" id="products"></div>
-    <h3>Selected upgrades: <span class="orange" id="count">0</span></h3>
-    <button onclick="showBuild()">VIEW MY BUILD</button>
-    <p id="buildMessage" style="color:#aaa"></p>
-  </div>
+    <div class="categories">
+        <div class="category"><h3>HANDLEBARS</h3><p>Find your perfect riding style.</p></div>
+        <div class="category"><h3>EXHAUST</h3><p>Choose your sound and style.</p></div>
+        <div class="category"><h3>WHEELS</h3><p>Give your bike a new look.</p></div>
+        <div class="category"><h3>SEATS</h3><p>Upgrade comfort and appearance.</p></div>
+    </div>
 </section>
 
 <section id="about">
-  <h2>BUILT FOR RIDERS</h2>
-  <p style="color:#bbb;line-height:1.8">
-    MotoVision is designed to help motorcycle enthusiasts
-    visualize their dream builds, explore aftermarket parts,
-    and shop with confidence.
-  </p>
+    <h2>YOUR BIKE. YOUR STYLE.</h2>
+    <p>Preview your dream motorcycle before you buy the parts.</p>
 </section>
 
 <footer>
-  <div class="logo">MOTO<span>VISION</span></div>
-  BUILD IT. SEE IT. RIDE IT.
-  <p>© 2026 MotoVision. All rights reserved.</p>
+    <p>© 2026 MotoVision. Build Your Dream Ride.</p>
 </footer>
 
-<script>
-let selected = [];
-let currentCategory = "Handlebars";
-
-const catalog = {
-  Handlebars: ["Ape Hangers","Mini Apes","Drag Bars"],
-  Exhaust: ["2-in-1 Exhaust","Slip-On Exhaust","Dual Exhaust"],
-  Wheels: ["Black Spoke Wheels","Chrome Wheels","Custom Wheels"],
-  Seats: ["Solo Seat","Touring Seat","Custom Seat"],
-  Lighting: ["LED Headlight","LED Signals","Accent Lights"],
-  Mirrors: ["Black Mirrors","Chrome Mirrors","Bar-End Mirrors"]
-};
-
-function updateModels() {
-  const make = document.getElementById("make").value;
-  const models = {
-    "Harley-Davidson":["Street Glide","Road Glide","Fat Boy","Sportster","Road King"],
-    "Indian":["Chieftain","Chief","Scout","Challenger"],
-    "Honda":["Gold Wing","Shadow","Rebel","Fury"],
-    "Yamaha":["Bolt","V Star","Star Venture"],
-    "Kawasaki":["Vulcan","Ninja","Z900"],
-    "Suzuki":["Boulevard","Hayabusa"],
-    "Ducati":["Diavel","Monster","Multistrada"],
-    "BMW":["R 18","R 1250 GS","S 1000 RR"]
-  };
-  document.getElementById("model").innerHTML =
-    models[make].map(m=>`<option>${m}</option>`).join("");
-}
-
-function startBuild() {
-  const bike = document.getElementById("year").value+" "+
-    document.getElementById("make").value+" "+
-    document.getElementById("model").value;
-  document.getElementById("bikeName").textContent = bike;
-  document.getElementById("buildMessage").textContent =
-    "Your selected motorcycle is ready for customization!";
-}
-
-function chooseCategory(element, category) {
-  document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));
-  element.classList.add("active");
-  currentCategory = category;
-  document.getElementById("categoryTitle").textContent = category;
-  renderProducts();
-}
-
-function renderProducts() {
-  document.getElementById("products").innerHTML =
-    catalog[currentCategory].map((name,i)=>`
-      <div class="product">
-        <h3>${name}</h3>
-        <p class="orange">$${[199,299,399][i]}.00</p>
-        <button onclick="addPart('${name}',${[199,299,399][i]})">ADD PART</button>
-      </div>
-    `).join("");
-}
-
-function addPart(name,price) {
-  selected.push({name,price});
-  document.getElementById("count").textContent = selected.length;
-  document.getElementById("buildMessage").textContent =
-    name+" added to your build!";
-}
-
-function showBuild() {
-  const total = selected.reduce((sum,p)=>sum+p.price,0);
-  const names = selected.map(p=>p.name).join(", ");
-  document.getElementById("buildMessage").textContent =
-    "Your parts: "+(names || "None selected")+
-    " | Estimated total: $"+total.toFixed(2);
-}
-
-renderProducts();
-</script>
 </body>
 </html>
