@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MotoVision | Build Your Dream Bike</title>
+<title>MotoVision - Virtual Garage</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -17,37 +17,37 @@ body {
 }
 
 header {
+  background: #080808;
   padding: 24px;
   text-align: center;
-  background: #080808;
   border-bottom: 2px solid #d6a629;
 }
 
 .logo {
+  color: #d6a629;
   font-size: 32px;
   font-weight: bold;
-  color: #d6a629;
   letter-spacing: 3px;
 }
 
 header p { color: #aaa; }
 
 .container {
-  max-width: 650px;
-  margin: 35px auto;
-  padding: 25px;
+  max-width: 850px;
+  margin: auto;
+  padding: 22px;
 }
 
-h2 { color: #d6a629; }
+h2, h3 { color: #d6a629; }
 
 label {
   display: block;
-  margin: 18px 0 8px;
+  margin: 16px 0 8px;
 }
 
 select, button {
   width: 100%;
-  padding: 15px;
+  padding: 14px;
   border-radius: 6px;
   font-size: 16px;
 }
@@ -59,22 +59,73 @@ select {
 }
 
 button {
-  margin-top: 25px;
   background: #d6a629;
   color: black;
   border: none;
   font-weight: bold;
   cursor: pointer;
+  margin-top: 18px;
 }
 
 button:hover { background: #f0c44d; }
 
-#result {
-  margin-top: 25px;
+.panel {
+  background: #1c1c1c;
+  border: 1px solid #444;
+  border-radius: 10px;
   padding: 20px;
+  margin-top: 22px;
+}
+
+#garage { display: none; }
+
+.bike-preview {
+  background: linear-gradient(145deg,#292929,#080808);
   border: 1px solid #d6a629;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.bike-preview svg {
+  width: 100%;
+  max-height: 250px;
+}
+
+.bike-color {
+  fill: var(--bike-color, #111111);
+}
+
+.wheel {
+  fill: #111;
+  stroke: #aaa;
+  stroke-width: 7;
+}
+
+.price {
+  font-size: 22px;
+  color: #d6a629;
+  font-weight: bold;
+}
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 12px;
+}
+
+.part-card {
+  background: #292929;
+  padding: 12px;
   border-radius: 8px;
-  display: none;
+}
+
+.part-card label { margin-top: 0; }
+
+.total {
+  border-top: 1px solid #555;
+  padding-top: 18px;
+  margin-top: 20px;
 }
 
 footer {
@@ -93,34 +144,173 @@ footer {
 </header>
 
 <main class="container">
-  <h2>Choose Your Motorcycle</h2>
-  <p>Select your motorcycle to start customizing.</p>
 
-  <label for="year">Motorcycle Year</label>
+<section id="selection">
+  <h2>Choose Your Motorcycle</h2>
+  <p>Select your motorcycle to enter your virtual garage.</p>
+
+  <label>Motorcycle Year</label>
   <select id="year">
     <option value="">Select Year</option>
   </select>
 
-  <label for="make">Motorcycle Make</label>
+  <label>Motorcycle Make</label>
   <select id="make" onchange="updateModels()">
     <option value="">Select Make</option>
   </select>
 
-  <label for="model">Motorcycle Model</label>
+  <label>Motorcycle Model</label>
   <select id="model">
     <option value="">Select Model</option>
   </select>
 
   <button onclick="startBuild()">START MY BUILD</button>
+</section>
 
-  <div id="result"></div>
+<section id="garage">
+
+  <h2>MY VIRTUAL GARAGE</h2>
+  <p id="bikeName"></p>
+
+  <div class="bike-preview">
+    <h3>Motorcycle Preview</h3>
+
+    <svg viewBox="0 0 600 260"
+         role="img"
+         aria-label="Illustrative motorcycle preview">
+
+      <!-- Wheels -->
+      <circle class="wheel" cx="145" cy="185" r="66"/>
+      <circle class="wheel" cx="455" cy="185" r="66"/>
+
+      <circle cx="145" cy="185" r="12" fill="#d6a629"/>
+      <circle cx="455" cy="185" r="12" fill="#d6a629"/>
+
+      <!-- Frame -->
+      <path d="M145 185 L245 105 L355 185 L455 185"
+        stroke="#aaa" stroke-width="12"
+        fill="none"/>
+
+      <!-- Tank -->
+      <path class="bike-color"
+        d="M235 88 Q270 65 330 85 L355 125
+           Q320 150 255 125 Z"
+        stroke="#d6a629" stroke-width="3"/>
+
+      <!-- Seat -->
+      <path d="M320 82 Q375 55 405 90 L385 103 L325 105 Z"
+        fill="#171717" stroke="#aaa" stroke-width="3"/>
+
+      <!-- Engine -->
+      <rect x="250" y="130" width="90" height="58"
+        rx="10" fill="#777" stroke="#222" stroke-width="4"/>
+
+      <!-- Exhaust -->
+      <path id="exhaustGraphic"
+        d="M300 175 Q360 215 425 205"
+        fill="none" stroke="#bbb" stroke-width="12"
+        stroke-linecap="round"/>
+
+      <!-- Fork -->
+      <path d="M390 90 L455 185"
+        stroke="#aaa" stroke-width="12"/>
+
+      <!-- Handlebar -->
+      <path id="handleGraphic"
+        d="M390 90 L370 50 L425 45"
+        stroke="#d6a629" stroke-width="7"
+        fill="none" stroke-linecap="round"/>
+
+      <!-- Front light -->
+      <circle cx="400" cy="112" r="13" fill="#eee"/>
+
+    </svg>
+
+    <p>Illustrative motorcycle preview</p>
+    <p id="previewColor">Color: Black</p>
+  </div>
+
+  <div class="panel">
+    <h3>Customize Your Motorcycle</h3>
+
+    <div class="parts-grid">
+
+      <div class="part-card">
+        <label>Handlebars</label>
+        <select id="bars" onchange="updateBuild()">
+          <option value="0">Stock - $0</option>
+          <option value="350">16-inch Ape Hangers - $350</option>
+          <option value="425">18-inch Ape Hangers - $425</option>
+          <option value="275">Drag Bars - $275</option>
+        </select>
+      </div>
+
+      <div class="part-card">
+        <label>Exhaust</label>
+        <select id="exhaust" onchange="updateBuild()">
+          <option value="0">Stock - $0</option>
+          <option value="650">Short Shot - $650</option>
+          <option value="850">2 into 1 Exhaust - $850</option>
+          <option value="750">Dual Exhaust - $750</option>
+        </select>
+      </div>
+
+      <div class="part-card">
+        <label>Wheels</label>
+        <select id="wheels" onchange="updateBuild()">
+          <option value="0">Stock - $0</option>
+          <option value="900">Custom Spoke - $900</option>
+          <option value="1200">Black Contrast - $1,200</option>
+          <option value="1500">Custom Alloy - $1,500</option>
+        </select>
+      </div>
+
+      <div class="part-card">
+        <label>Seat</label>
+        <select id="seat" onchange="updateBuild()">
+          <option value="0">Stock - $0</option>
+          <option value="350">Solo Seat - $350</option>
+          <option value="500">Custom Touring Seat - $500</option>
+          <option value="425">Two-Up Seat - $425</option>
+        </select>
+      </div>
+
+    </div>
+
+    <h3>Choose Paint Color</h3>
+
+    <div class="parts-grid">
+      <button onclick="changeColor('#111111','Black')">Black</button>
+      <button onclick="changeColor('#b51616','Red')">Red</button>
+      <button onclick="changeColor('#eeeeee','White')">White</button>
+      <button onclick="changeColor('#244b85','Blue')">Blue</button>
+      <button onclick="changeColor('#777777','Silver')">Silver</button>
+    </div>
+
+    <div class="total">
+      <h3>Your Build Summary</h3>
+      <p id="summary"></p>
+      <p class="price">Total: $<span id="total">0</span></p>
+      <button onclick="saveBuild()">SAVE MY BUILD</button>
+    </div>
+  </div>
+
+  <button onclick="backToSelection()">
+    CHOOSE ANOTHER MOTORCYCLE
+  </button>
+
+  <p id="saveMessage"></p>
+
+</section>
+
 </main>
 
 <footer>
-  © 2026 MotoVision. All rights reserved.
+  © 2026 MotoVision
 </footer>
 
 <script>
+
 const motorcycles = {
   "Harley-Davidson": {
     "Softail": ["Fat Boy", "Heritage Classic", "Low Rider S"],
@@ -155,12 +345,10 @@ Object.keys(motorcycles).forEach(make => {
 });
 
 function updateModels() {
-  const make = makeSelect.value;
   const modelSelect = document.getElementById("model");
+  modelSelect.innerHTML = '<option value="">Select Model</option>';
 
-  modelSelect.innerHTML =
-    '<option value="">Select Model</option>';
-
+  const make = makeSelect.value;
   if (!make) return;
 
   Object.entries(motorcycles[make]).forEach(
@@ -177,30 +365,105 @@ function updateModels() {
   );
 }
 
+let selectedColor = "Black";
+
 function startBuild() {
   const year = yearSelect.value;
   const make = makeSelect.value;
   const model = document.getElementById("model").value;
 
-  const result = document.getElementById("result");
-
   if (!year || !make || !model) {
-    alert("Please select a year, make, and model.");
+    alert("Please select a year, make and model.");
     return;
   }
 
-  result.style.display = "block";
+  document.getElementById("bikeName").textContent =
+    `${year} ${make} ${model}`;
 
-  result.innerHTML = `
-    <h2>Your Motorcycle</h2>
-    <h3>${year} ${make} ${model}</h3>
-    <p>Your MotoVision build is ready to begin!</p>
-    <p>Next: Choose your handlebars, exhaust, wheels and accessories.</p>
-    <button onclick="alert('Parts catalog coming next!')">
-      CUSTOMIZE MY BIKE
-    </button>
-  `;
+  document.getElementById("selection").style.display = "none";
+  document.getElementById("garage").style.display = "block";
+
+  updateBuild();
+
+  window.scrollTo(0,0);
 }
+
+function changeColor(color, name) {
+  document.documentElement.style.setProperty(
+    "--bike-color", color
+  );
+
+  selectedColor = name;
+
+  document.getElementById("previewColor").textContent =
+    "Color: " + name;
+
+  updateBuild();
+}
+
+function updateBuild() {
+  const categories = ["bars","exhaust","wheels","seat"];
+
+  let total = 0;
+  let summary = "";
+
+  categories.forEach(id => {
+    const select = document.getElementById(id);
+    const price = Number(select.value);
+    const selected = select.options[select.selectedIndex];
+
+    total += price;
+
+    if (price > 0) {
+      summary += `<p>${selected.text}</p>`;
+    }
+  });
+
+  summary += `<p>Paint: ${selectedColor}</p>`;
+
+  document.getElementById("summary").innerHTML = summary;
+  document.getElementById("total").textContent =
+    total.toLocaleString("en-US");
+}
+
+function saveBuild() {
+  const build = {
+    motorcycle: document.getElementById("bikeName").textContent,
+    handlebars: document.getElementById("bars").selectedOptions[0].text,
+    exhaust: document.getElementById("exhaust").selectedOptions[0].text,
+    wheels: document.getElementById("wheels").selectedOptions[0].text,
+    seat: document.getElementById("seat").selectedOptions[0].text,
+    color: selectedColor,
+    total: document.getElementById("total").textContent
+  };
+
+  try {
+    const builds = JSON.parse(
+      localStorage.getItem("motovisionBuilds") || "[]"
+    );
+
+    builds.push(build);
+
+    localStorage.setItem(
+      "motovisionBuilds",
+      JSON.stringify(builds)
+    );
+
+    document.getElementById("saveMessage").textContent =
+      "Your build has been saved on this device!";
+
+  } catch (error) {
+    document.getElementById("saveMessage").textContent =
+      "Unable to save this build in your browser.";
+  }
+}
+
+function backToSelection() {
+  document.getElementById("garage").style.display = "none";
+  document.getElementById("selection").style.display = "block";
+  window.scrollTo(0,0);
+}
+
 </script>
 
 </body>
